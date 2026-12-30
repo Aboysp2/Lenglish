@@ -1,5 +1,1087 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>لاباركوه انجلش | مركز لاباركوه للغات</title>  
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">  
+<style>  
+  :root {  
+    --chad-blue: #002664;  
+    --chad-blue-2: #0f4696;  
+    --chad-yellow: #FECB00;  
+    --chad-red: #C60C30;  
+    --primary: #16a34a;  
+    --primary-dark: #15803d;  
+    --secondary: #0284c7;  
+    --danger: #dc2626;  
+    --bg: #f3f6fb;  
+    --card: #ffffff;  
+    --text: #0f172a;  
+    --muted: #64748b;  
+    --border: #e2e8f0;  
+  }  
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }  
+  body {  
+    font-family: 'Cairo', sans-serif;  
+    background: radial-gradient(circle at top right, #e8effa 0%, var(--bg) 55%);  
+    color: var(--text);  
+    min-height: 100vh;  
+    padding-bottom: 52px;  
+  }  
+  .en { font-family: 'Poppins', sans-serif; direction: ltr; unicode-bidi: embed; }  
+  header {  
+    background: rgba(255,255,255,0.96);  
+    border-bottom: 1px solid var(--border);  
+    position: sticky; top: 0; z-index: 100;  
+    padding: 10px 18px;  
+  }  
+  .header-inner {  
+    max-width: 1100px; margin: 0 auto;  
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;  
+  }  
+  .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }  
+  .stat-pill {  
+    display: inline-flex; align-items: center; gap: 6px;  
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 999px;  
+    padding: 5px 13px; font-weight: 800; font-size: 13px;  
+  }  
+  .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }  
+  .brand-title h1 {  
+    font-size: 22px; font-weight: 900; line-height: 1.1;  
+    background: linear-gradient(90deg, var(--chad-blue) 0%, var(--chad-blue) 35%, #d99b00 35%, #d99b00 66%, var(--chad-red) 66%, var(--chad-red) 100%);  
+    -webkit-background-clip: text; background-clip: text; color: transparent;  
+  }  
+  .brand-title span { font-size: 11.5px; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 600; }  
+  .emblem-box {  
+    width: 48px; height: 48px; border-radius: 50%; overflow: hidden;  
+    border: 2.5px solid var(--chad-yellow); background: var(--chad-blue); flex-shrink: 0;  
+  }  
+  .emblem-box svg { width: 100%; height: 100%; display: block; }  
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px 18px; }  
+  .hero {  
+    background: linear-gradient(125deg, var(--chad-blue) 0%, var(--chad-blue-2) 65%, #1d5ec4 100%);  
+    color: #fff; border-radius: 26px; padding: 24px 26px; margin-bottom: 20px;  
+    border-bottom: 5px solid var(--chad-yellow);  
+    display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;  
+  }  
+  .hero-brand { font-weight: 900; color: var(--chad-yellow); }  
+  .progress-wrap { min-width: 220px; background: rgba(255,255,255,0.14); border-radius: 18px; padding: 14px 16px; }  
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 8px; }  
+  .progress-bar { height: 12px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }  
+  .progress-fill { height: 100%; background: var(--chad-yellow); border-radius: 999px; transition: width 0.35s ease; }  
+  .toolbar {  
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;  
+    padding: 10px 12px; margin-bottom: 24px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;  
+  }  
+  .filter-btn {  
+    padding: 9px 14px; border: 1.5px solid transparent; background: #f8fafc; border-radius: 13px;  
+    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13px; color: var(--text); cursor: pointer;  
+  }  
+  .filter-btn.active { background: var(--chad-blue); color: #fff; }  
+  .search-input {  
+    flex: 1; min-width: 210px; padding: 10px 16px; border: 1.5px solid var(--border);  
+    border-radius: 13px; font-family: 'Cairo', sans-serif; font-size: 14px; background: #f8fafc; outline: none;  
+  }  
+  .section-card {  
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;  
+    padding: 20px; margin-bottom: 24px;  
+  }  
+  .section-head {  
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;  
+    margin-bottom: 14px;  
+  }  
+  .section-title { font-size: 19px; font-weight: 900; color: var(--chad-blue); margin-bottom: 0; }  
+  .audio-status {  
+    font-size: 12px; font-weight: 800; color: #0369a1; background: #f0f9ff;  
+    border: 1px solid #bae6fd; border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; display: none;  
+  }  
+  .letters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; margin-bottom: 18px; }  
+  .letter-tile {  
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;  
+    text-align: center; cursor: pointer;  
+  }  
+  .letter-tile:hover { border-color: var(--chad-blue-2); }  
+  .letter-tile .big { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: var(--chad-blue); }  
+  .letter-tile .ex { font-size: 12px; color: var(--muted); }  
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }  
+  .rule-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; }  
+  .rule-box h4 { font-size: 15.5px; font-weight: 800; color: var(--chad-blue); margin-bottom: 10px; }  
+  .rule-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }  
+  .rule-item {  
+    display: flex; flex-direction: column; gap: 6px;  
+    background: #ffffff; border: 1px solid var(--border); border-radius: 12px;  
+    padding: 9px 11px; font-size: 13px; line-height: 1.6;  
+  }  
+  .rule-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }  
+  .rule-pattern { font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--chad-blue); background: #eff6ff; padding: 2px 9px; border-radius: 8px; direction: ltr; }  
+  .rule-sound { font-weight: 800; color: #334155; }  
+  .words-row { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; justify-content: flex-start; }  
+  .word-chip {  
+    font-family: 'Poppins', sans-serif; font-size: 12.5px; font-weight: 700;  
+    background: #f0f9ff; color: #0369a1; border: 1.5px solid #bae6fd;  
+    border-radius: 9px; padding: 3px 9px; cursor: pointer;  
+    transition: transform 0.12s ease, background 0.12s ease;  
+  }  
+  .word-chip:hover { background: #e0f2fe; transform: translateY(-1px); }  
+  .word-chip:active { transform: scale(0.95); }  
+  .rule-notes { list-style: disc; padding-right: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; line-height: 1.75; color: #1e293b; }  
+  .stages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }  
+  .stage-card {  
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 22px; padding: 20px;  
+    cursor: pointer; box-shadow: 0 4px 0 #e2e8f0; display: flex; flex-direction: column; gap: 10px;  
+  }  
+  .stage-card.completed { border-color: var(--primary); }  
+  .stage-top { display: flex; align-items: center; justify-content: space-between; }  
+  .stage-badge { padding: 4px 12px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 800; font-family: 'Poppins', sans-serif; }  
+  .stage-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--chad-blue); padding-top: 10px; border-top: 1px dashed var(--border); margin-top: auto; }  
+  .view-hidden { display: none !important; }  
+  .btn { border: none; border-radius: 14px; padding: 10px 18px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }  
+  .btn-back { background: var(--card); border: 1.5px solid var(--border); color: var(--text); }  
+  .btn-primary { background: var(--primary); color: #fff; }  
+  .btn-secondary { background: var(--secondary); color: #fff; }  
+  .btn-danger { background: var(--danger); color: #fff; }  
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }  
+  .tab-btn { padding: 9px 16px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); font-family: 'Cairo', sans-serif; font-weight: 800; cursor: pointer; }  
+  .tab-btn.active { background: var(--chad-blue); color: #fff; border-color: var(--chad-blue); }  
+  .phrase-card {  
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;  
+    padding: 14px 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;  
+  }  
+  .phrase-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #eff6ff; color: var(--chad-blue); margin-bottom: 4px; }  
+  .phrase-en { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; direction: ltr; text-align: left; }  
+  .phrase-ar { font-size: 14px; color: #334155; font-weight: 700; }  
+  .audio-btn { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 17px; cursor: pointer; flex-shrink: 0; }  .story-card {
+background: #fcfbf8; border: 1.5px solid #e6dfd3; border-radius: 22px;
+padding: 20px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+}
+.story-top-bar {
+display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+border-bottom: 2px solid #efe7da; padding-bottom: 12px; margin-bottom: 14px;
+}
+.story-badge {
+display: inline-block; background: var(--chad-red); color: #fff; font-size: 11px; font-weight: 800;
+padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
+}
+.story-card h4 { font-size: 18px; font-weight: 900; color: var(--chad-blue); }
+.story-grammar { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.story-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.shadow-rows { display: flex; flex-direction: column; gap: 8px; }
+.shadow-row {
+display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+background: #ffffff; border: 1px solid #e8e2d7; border-radius: 14px; padding: 10px 14px;
+transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.shadow-row.active-line {
+background: #fef9c3; border-color: var(--chad-yellow);
+box-shadow: 0 0 0 2px rgba(254,203,0,0.28);
+}
+.shadow-en {
+font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 700;
+color: var(--chad-blue); direction: ltr; text-align: left; line-height: 1.55;
+}
+.shadow-ar {
+font-size: 13.8px; font-weight: 700; color: #1e293b; text-align: right; line-height: 1.65;
+}
+.line-audio-btn {
+width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid #bae6fd;
+background: #f0f9ff; color: #0369a1; font-size: 14px; cursor: pointer;
+display: inline-flex; align-items: center; justify-content: center;
+}
+@media (max-width: 720px) {
+.shadow-row { grid-template-columns: 1fr auto; }
+.shadow-en { grid-column: 1 / -1; }
+}
 
+.flashcard-wrap { max-width: 560px; margin: 18px auto; }
+.flashcard {
+background: var(--card); border: 2.5px solid var(--chad-blue); border-radius: 26px;
+min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+padding: 28px; text-align: center; cursor: pointer;
+}
+.quiz-box { max-width: 620px; margin: 12px auto; background: var(--card); border: 1.5px solid var(--border); border-radius: 24px; padding: 24px; }
+.quiz-opt { width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 14px; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+.quiz-opt.correct { background: #dcfce7; border-color: var(--primary); color: var(--primary-dark); }
+.quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
+footer {
+max-width: 1100px; margin: 36px auto 0; padding: 18px 20px;
+background: var(--card); border-top: 4px solid var(--chad-red); border-radius: 20px; text-align: center;
+}
+.chad-flag-bar { display: flex; height: 6px; width: 150px; margin: 0 auto 10px; border-radius: 999px; overflow: hidden; }
+.chad-flag-bar span:nth-child(1) { flex: 1; background: var(--chad-blue); }
+.chad-flag-bar span:nth-child(2) { flex: 1; background: var(--chad-yellow); }
+.chad-flag-bar span:nth-child(3) { flex: 1; background: var(--chad-red); }
+footer p { font-weight: 800; color: var(--chad-blue); font-size: 15px; }
+</style>
 
+</head>  
+<body>  <svg id="emblem-svg" viewBox="0 0 120 120" style="display:none">  
+  <rect x="0" y="0" width="40" height="120" fill="#002664"/>  
+  <rect x="40" y="0" width="40" height="120" fill="#FECB00"/>  
+  <rect x="80" y="0" width="40" height="120" fill="#C60C30"/>  
+  <circle cx="60" cy="60" r="44" fill="#002664" stroke="#FECB00" stroke-width="5"/>  
+  <path d="M36 68 Q60 56 84 68 L84 82 Q60 70 36 82 Z" fill="#ffffff"/>  
+  <polygon points="60,34 38,45 60,56 82,45" fill="#FECB00"/>  
+  <line x1="76" y1="48" x2="76" y2="65" stroke="#FECB00" stroke-width="3"/>  
+</svg>  <header>  
+  <div class="header-inner">  
+    <div class="stats">  
+      <div class="stat-pill">✅ <span id="stat-done">0</span>/6</div>  
+      <div class="stat-pill">⭐ <span id="stat-xp">0</span> XP</div>  
+      <div class="stat-pill">🔥 <span id="stat-streak">1</span></div>  
+    </div>  
+    <div class="brand" onclick="showHome()">  
+      <div class="brand-title">  
+        <h1>لاباركوه انجلش</h1>  
+        <span>Labarkoh English</span>  
+      </div>  
+      <div class="emblem-box" id="header-emblem"></div>  
+    </div>  
+  </div>  
+</header>  <div class="container">  
+  <div id="home-view">  
+    <div class="hero">  
+      <div>  
+        <h2>من الحروف إلى الاحتراف 🚀</h2>  
+        <p>6 مراحل متكاملة (3 قصص و5 عبارات على الأقل لكل مرحلة) من <span class="hero-brand">مركز لاباركوه للغات</span>، وقسم الحروف يُفتح عند الضغط على زر <strong>الحروف والنطق</strong>.</p>  
+      </div>  
+      <div class="progress-wrap">  
+        <div class="progress-label"><span>تقدّم المراحل</span><span id="progress-pct">0%</span></div>  
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>  
+      </div>  
+    </div>  <div class="toolbar">  
+  <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">الكل</button>  
+  <button class="filter-btn" data-filter="phonics" onclick="setFilter('phonics', this)">🔤 الحروف والنطق</button>  
+  <button class="filter-btn" data-filter="A1" onclick="setFilter('A1', this)">A1</button>  
+  <button class="filter-btn" data-filter="A2" onclick="setFilter('A2', this)">A2</button>  
+  <button class="filter-btn" data-filter="B1" onclick="setFilter('B1', this)">B1</button>  
+  <button class="filter-btn" data-filter="B2" onclick="setFilter('B2', this)">B2</button>  
+  <button class="filter-btn" data-filter="C1" onclick="setFilter('C1', this)">C1</button>  
+  <button class="filter-btn" data-filter="C2" onclick="setFilter('C2', this)">C2</button>  
+  <input type="text" id="search-input" class="search-input" placeholder="ابحث عن مرحلة أو عبارة أو قصة..." oninput="renderHome()">  
+</div>  
+
+<div id="audio-status" class="audio-status"></div>  
+
+<div id="phonics-section" class="section-card view-hidden">  
+  <div class="section-head">  
+    <div class="section-title">🔤 قسم الحروف الإنجليزية وقواعد نطقها (اضغط على أي كلمة لسماع نطقها)</div>  
+    <button class="btn btn-back" onclick="closePhonics()">إخفاء القسم ▲</button>  
+  </div>  
+  <div id="letters-grid" class="letters-grid"></div>  
+  <div class="rules-grid">  
+    <div class="rule-box">  
+      <h4>أولاً: الحروف المركبة (Digraphs &amp; Clusters)</h4>  
+      <ul id="compound-list" class="rule-list"></ul>  
+    </div>  
+    <div class="rule-box">  
+      <h4>ثانياً: الحروف المتحركة المركبة (Vowel Digraphs)</h4>  
+      <ul id="vowel-digraphs-list" class="rule-list"></ul>  
+    </div>  
+    <div class="rule-box">  
+      <h4>ثالثاً: المتحرك مع r (R-Controlled Vowels)</h4>  
+      <ul id="r-controlled-list" class="rule-list"></ul>  
+    </div>  
+    <div class="rule-box">  
+      <h4>خامساً: المقاطع الخاصة والتجمعات الساكنة</h4>  
+      <ul id="special-clusters-list" class="rule-list"></ul>  
+    </div>  
+    <div class="rule-box">  
+      <h4>سادساً: الحروف الصامتة (Silent Letters)</h4>  
+      <ul id="silent-letters-list" class="rule-list"></ul>  
+    </div>  
+    <div class="rule-box">  
+      <h4>رابعاً: قواعد مهمة</h4>  
+      <ul class="rule-notes">  
+        <li>حرف <strong>e</strong> في آخر الكلمة يكون صامتًا غالبًا ويجعل المتحرك قبله طويلًا:  
+          <span class="words-row" style="display:inline-flex;margin-top:4px;">  
+            <button class="word-chip" onclick="speakWord('cap')">cap</button>  
+            <button class="word-chip" onclick="speakWord('cape')">cape</button>  
+            <button class="word-chip" onclick="speakWord('bit')">bit</button>  
+            <button class="word-chip" onclick="speakWord('bite')">bite</button>  
+            <button class="word-chip" onclick="speakWord('hop')">hop</button>  
+            <button class="word-chip" onclick="speakWord('hope')">hope</button>  
+          </span>  
+        </li>  
+        <li>حرف <strong>c</strong> يُنطق "س" قبل e, i, y مثل <button class="word-chip" onclick="speakWord('city')">city</button>، و"ك" في غير ذلك مثل <button class="word-chip" onclick="speakWord('cat')">cat</button>.</li>  
+        <li>حرف <strong>g</strong> يُنطق غالبًا "دْج" قبل e, i, y مثل <button class="word-chip" onclick="speakWord('giant')">giant</button>، وهناك استثناءات مثل <button class="word-chip" onclick="speakWord('get')">get</button> و<button class="word-chip" onclick="speakWord('give')">give</button>.</li>  
+        <li>نهاية <strong>ed</strong> تُنطق "ت" في <button class="word-chip" onclick="speakWord('worked')">worked</button>، و"د" في <button class="word-chip" onclick="speakWord('played')">played</button>، و"إِد" بعد t أو d مثل <button class="word-chip" onclick="speakWord('wanted')">wanted</button>.</li>  
+      </ul>  
+    </div>  
+  </div>  
+</div>  
+
+<div id="stages-container" class="stages-grid"></div>
+
+  </div>    <div id="stage-view" class="view-hidden">  
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">  
+      <button class="btn btn-back" onclick="stopStoryReading();showHome()">← العودة للمراحل</button>  
+      <div class="tabs">  
+        <button class="tab-btn active" id="tab-overview" onclick="switchTab('overview')">📚 مركز لاباركوه للغات</button>  
+        <button class="tab-btn" id="tab-stories" onclick="switchTab('stories')">📖 القصص</button>  
+        <button class="tab-btn" id="tab-flash" onclick="switchTab('flash')">🃏 البطاقات</button>  
+        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 الاختبار</button>  
+      </div>  
+    </div>  
+    <div id="stage-header" style="margin-bottom:16px;"></div>  
+    <div id="stage-content"></div>  
+  </div>  
+</div>  <footer>  
+  <div class="chad-flag-bar"><span></span><span></span><span></span></div>  
+  <p>تم تطوير هذا البرنامج في مركز لاباركوه التشادي للغات</p>  
+</footer>  <script>  
+const ALPHABET = [  
+  ['Aa','Apple'],['Bb','Book'],['Cc','Cat'],['Dd','Door'],['Ee','Eagle'],['Ff','Flag'],['Gg','Green'],['Hh','House'],['Ii','Ice'],  
+  ['Jj','Juice'],['Kk','Key'],['Ll','Lamp'],['Mm','Moon'],['Nn','Name'],['Oo','Ocean'],['Pp','Pen'],['Qq','Queen'],['Rr','River'],  
+  ['Ss','Sun'],['Tt','Tree'],['Uu','Umbrella'],['Vv','Voice'],['Ww','Water'],['Xx','X-ray'],['Yy','Yellow'],['Zz','Zebra']  
+];  
+  
+const COMPOUND_RULES = [  
+  ['ch', 'تْش', ['chair', 'child']],  
+  ['ch', 'ك', ['school', 'chemistry']],  
+  ['ch', 'ش', ['chef', 'machine']],  
+  ['tch', 'تْش', ['watch', 'kitchen']],  
+  ['sh', 'ش', ['ship', 'fish']],  
+  ['th', 'ث', ['think', 'bath']],  
+  ['th', 'ذ', ['this', 'mother']],  
+  ['ph', 'ف', ['phone', 'photo']],  
+  ['wh', 'و', ['what', 'white']],  
+  ['wh', 'هـ (غالبًا قبل o)', ['who', 'whole']],  
+  ['gh', 'ف', ['laugh', 'enough']],  
+  ['gh', 'ج مصرية (أول الكلمة)', ['ghost']],  
+  ['ng', 'نون أنفية', ['sing', 'long']],  
+  ['nk', 'نْك', ['bank', 'pink']],  
+  ['ck', 'ك', ['black', 'clock']],  
+  ['qu', 'كْو', ['queen', 'quick']],  
+  ['dge', 'دْج', ['bridge', 'judge']]  
+];  
+  
+const VOWEL_DIGRAPHS = [  
+  ['ai / ay', 'إيْ', ['rain', 'day']],  
+  ['ee', 'إي طويلة', ['tree', 'see']],  
+  ['ea', 'إي طويلة', ['eat', 'tea']],  
+  ['ea', 'إِ قصيرة', ['bread', 'head']],  
+  ['ea', 'إيْ', ['great', 'break']],  
+  ['ie', 'إي طويلة', ['field', 'piece']],  
+  ['ie', 'آيْ', ['pie', 'tie']],  
+  ['ei', 'إي (غالبًا بعد c)', ['receive', 'ceiling']],  
+  ['ei / eigh', 'إيْ', ['vein', 'eight']],  
+  ['ey', 'إي', ['key', 'money']],  
+  ['ey', 'إيْ', ['they', 'grey']],  
+  ['igh', 'آيْ', ['night', 'high']],  
+  ['oa / oe', 'أوْ', ['boat', 'toe']],  
+  ['ow', 'أوْ', ['snow', 'window']],  
+  ['ow / ou', 'آوْ', ['cow', 'house']],  
+  ['ou', 'أُو', ['soup', 'group']],  
+  ['ou', 'أَ', ['young', 'country']],  
+  ['oo', 'أُو طويلة', ['food', 'moon']],  
+  ['oo', 'أُ قصيرة', ['book', 'good']],  
+  ['oi / oy', 'أويْ', ['oil', 'boy']],  
+  ['au / aw', 'أُو مفخمة', ['autumn', 'saw']],  
+  ['ew / ue', 'يُو أو أُو', ['new', 'blue']],  
+  ['ui', 'أُو', ['fruit', 'juice']]  
+];  
+  
+const R_CONTROLLED_RULES = [  
+  ['ar', 'آر', ['car', 'star']],  
+  ['or', 'أُور', ['fork', 'horse']],  
+  ['er / ir / ur', 'إِرْ (ـَر)', ['her', 'bird', 'turn']],  
+  ['air / are', 'إير', ['hair', 'care']],  
+  ['ear / eer', 'إيَر', ['hear', 'deer']]  
+];  
+  
+const SPECIAL_CLUSTERS = [  
+  ['tion', 'شَن', ['nation', 'station']],  
+  ['sion', 'جَن (بالجيم المعطشة)', ['vision', 'decision']],  
+  ['sion', 'شَن', ['tension', 'mission']],  
+  ['ture', 'تْشَر', ['picture', 'nature']],  
+  ['sure', 'جَر (معطشة)', ['measure', 'pleasure']],  
+  ['cial / tial', 'شَل', ['special', 'partial']],  
+  ['cious / tious', 'شَس', ['delicious', 'cautious']],  
+  ['ough', 'تختلف كثيرًا', ['though', 'through', 'rough', 'cough', 'thought']],  
+  ['bl, br, cl, dr, fl, gr, pl, st, tr, str', 'كل حرف بسرعة دون حركة بينها', ['black', 'green', 'street']]  
+];  
+  
+const SILENT_LETTERS = [  
+  ['b', 'بعد m أو قبل t', ['lamb', 'climb', 'debt', 'doubt']],  
+  ['c', 'غالبًا في sc', ['science', 'scissors', 'muscle']],  
+  ['d', 'في بعض الكلمات', ['Wednesday', 'sandwich']],  
+  ['g', 'قبل n', ['sign', 'gnome', 'foreign']],  
+  ['gh', 'بعد المتحرك غالبًا', ['light', 'daughter']],  
+  ['h', 'أول بعض الكلمات أو بعد r, w', ['hour', 'honest', 'rhythm', 'when']],  
+  ['k', 'قبل n أول الكلمة', ['know', 'knife', 'knee']],  
+  ['l', 'قبل k, m, f, d في كلمات كثيرة', ['talk', 'calm', 'half', 'could']],  
+  ['n', 'بعد m آخر الكلمة', ['autumn', 'column']],  
+  ['p', 'قبل s, n وفي كلمات خاصة', ['psychology', 'pneumonia', 'receipt']],  
+  ['s', 'في كلمات خاصة', ['island', 'aisle']],  
+  ['t', 'في stle, sten وغيرها', ['castle', 'listen', 'ballet']],  
+  ['u', 'بعد g غالبًا', ['guitar', 'guess', 'guard']],  
+  ['w', 'قبل r وفي كلمات خاصة', ['write', 'wrong', 'answer', 'two']]  
+];  
+  
+const STAGES = [  
+  {  
+    id: 'A1', code: 'A1', title: 'المرحلة الأولى (المبتدئ A1)', color: '#002664',  
+    desc: 'التحيات، التعارف، و3 قصص ملهمة للمستوى المبتدئ (إديسون، ميسي، ملالا)',  
+    grammarSummary: 'المضارع والماضي البسيط، الضمائر الشخصية، الجمل القصيرة المباشرة، وفهم السيرة الذاتية البسيطة.',  
+    phrases: [  
+      { tag: 'تحية', en: 'Hello! How are you?', ar: 'مرحباً! كيف حالك؟' },  
+      { tag: 'تعارف', en: 'My name is Ali and I am from Chad.', ar: 'اسمي علي وأنا من تشاد.' },  
+      { tag: 'إلهام', en: 'Failure is just a step to success.', ar: 'الفشل مجرد خطوة نحو النجاح.' },  
+      { tag: 'مثابرة', en: 'He worked very hard and never gave up.', ar: 'عمل بجد كبير ولم يستسلم أبداً.' },  
+      { tag: 'تعليم', en: 'One child, one teacher, one book.', ar: 'طفل واحد، معلم واحد، كتاب واحد.' },  
+      { tag: 'شكر', en: 'Thank you for your help today.', ar: 'شكراً لمساعدتك اليوم.' }  
+    ],  
+    stories: [  
+      {  
+        badge: 'سيرة ملهمة • A1',  
+        title: 'توماس إديسون (Thomas Edison)',  
+        grammar: 'الماضي البسيط + مفردات الاختراع والمثابرة',  
+        lines: [  
+          ['Thomas Edison was a famous inventor.', 'كان توماس إديسون مخترعاً مشهوراً.'],  
+          ['When he was a boy, his teachers said he was not smart.', 'عندما كان صبياً، قال معلموه إنه ليس ذكياً.'],  
+          ['He left school after only three months.', 'ترك المدرسة بعد ثلاثة أشهر فقط.'],  
+          ['His mother became his teacher at home.', 'أصبحت والدته معلمته في المنزل.'],  
+          ['Edison liked to ask questions and try new things.', 'أحب إديسون طرح الأسئلة وتجربة أشياء جديدة.'],  
+          ['He failed thousands of times before making the light bulb.', 'فشل آلاف المرات قبل أن يصنع المصباح الكهربائي.'],  
+          ['Today, people all over the world use his inventions.', 'اليوم، يستخدم الناس في جميع أنحاء العالم اختراعاته.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • A1',  
+        title: 'ليونيل ميسي (Lionel Messi)',  
+        grammar: 'الماضي البسيط + الحاضر البسيط',  
+        lines: [  
+          ['Lionel Messi is a great football player.', 'ليونيل ميسي لاعب كرة قدم عظيم.'],  
+          ['He was born in Argentina.', 'وُلد في الأرجنتين.'],  
+          ['When he was eleven years old, he had a health problem.', 'عندما كان في الحادية عشرة من عمره، عانى من مشكلة صحية.'],  
+          ['A famous club in Spain saw him play.', 'رآه نادٍ مشهور في إسبانيا وهو يلعب.'],  
+          ['Messi moved to Spain and worked very hard every day.', 'انتقل ميسي إلى إسبانيا وعمل بجد كبير كل يوم.'],  
+          ['Now, he is one of the best players in history.', 'والآن، يُعد واحداً من أفضل اللاعبين في التاريخ.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • A1',  
+        title: 'ملالا يوسفزاي (Malala Yousafzai)',  
+        grammar: 'الجمل البسيطة + الهدف والحلم',  
+        lines: [  
+          ['Malala loved school and books from a young age.', 'أحبت ملالا المدرسة والكتب منذ سن مبكرة.'],  
+          ['She wanted every girl to learn and read.', 'أرادت أن تتعلم كل فتاة وتقرأ.'],  
+          ['She spoke on the radio about education.', 'تحدثت عبر الإذاعة عن التعليم.'],  
+          ['Her family supported her brave voice.', 'دعمتها عائلتها في صوتها الشجاع.'],  
+          ['She won the Nobel Peace Prize.', 'فازت بجائزة نوبل للسلام.']  
+        ]  
+      }  
+    ]  
+  },  
+  {  
+    id: 'A2', code: 'A2', title: 'المرحلة الثانية (الأساسي A2)', color: '#0284c7',  
+    desc: '3 قصص كفاح ونجاح في المستوى الأساسي (رولينغ، ساندرز، أودري هيبورن)',  
+    grammarSummary: 'الماضي البسيط، أدوات الربط (however, finally)، ووصف التجارب الحياتية.',  
+    phrases: [  
+      { tag: 'إصرار', en: 'She felt sad, but she did not quit.', ar: 'شعرت بالحزن، لكنها لم تستسلم.' },  
+      { tag: 'تجربة', en: 'Instead of giving up, he decided to try again.', ar: 'بدلاً من الاستسلام، قرر المحاولة مجدداً.' },  
+      { tag: 'نجاح', en: 'It became a massive success around the world.', ar: 'حقق نجاحاً هائلاً حول العالم.' },  
+      { tag: 'سفر', en: 'He traveled across the country in his old car.', ar: 'سافر عبر البلاد بسيارته القديمة.' },  
+      { tag: 'بداية', en: 'Every big story starts with one small step.', ar: 'كل قصة كبيرة تبدأ بخطوة صغيرة.' }  
+    ],  
+    stories: [  
+      {  
+        badge: 'سيرة ملهمة • A2',  
+        title: 'جي كي رولينغ (J.K. Rowling)',  
+        grammar: 'الماضي البسيط + التضاد بـ however و but',  
+        lines: [  
+          ['Before J.K. Rowling became famous, her life was very difficult.', 'قبل أن تصبح جي كي رولينغ مشهورة، كانت حياتها صعبة للغاية.'],  
+          ['She lived in a small apartment with her daughter.', 'عاشت في شقة صغيرة مع ابنتها.'],  
+          ['However, Rowling loved writing stories in cafes.', 'ومع ذلك، أحبت رولينغ كتابة القصص في المقاهي.'],  
+          ['Publishers rejected her first book twelve times.', 'رفض الناشرون كتابها الأول اثنتي عشرة مرة.'],  
+          ['Finally, it became a massive success.', 'وأخيراً، حقق نجاحاً هائلاً.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • A2',  
+        title: 'العقيد ساندرز (Colonel Sanders)',  
+        grammar: 'الماضي البسيط + التعابير الزمنية',  
+        lines: [  
+          ['Harland Sanders had many different jobs during his life.', 'عمل هارلاند ساندرز في وظائف متعددة خلال حياته.'],  
+          ['He retired at sixty-five with very little money.', 'تقاعد في الخامسة والستين بقليل من المال.'],  
+          ['He traveled to sell his special chicken recipe.', 'سافر لبيع وصفة الدجاج الخاصة به.'],  
+          ['Restaurants rejected him over a thousand times.', 'رفضته المطاعم أكثر من ألف مرة.'],  
+          ['One yes started a global brand.', 'و"نعم" واحدة بدأت علامة تجارية عالمية.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • A2',  
+        title: 'رحلة تعلم لغة جديدة (Learning a Language)',  
+        grammar: 'العادات اليومية + المستقبل',  
+        lines: [  
+          ['At first, English words sounded very fast.', 'في البداية، بدت الكلمات الإنجليزية سريعة جداً.'],  
+          ['Ali practiced fifteen minutes every morning.', 'تدرّب علي خمس عشرة دقيقة كل صباح.'],  
+          ['He listened to short stories and repeated aloud.', 'استمع إلى قصص قصيرة وكرر بصوت عالٍ.'],  
+          ['Mistakes helped him remember new rules.', 'ساعدته الأخطاء على تذكر قواعد جديدة.'],  
+          ['After six months, he could speak with confidence.', 'بعد ستة أشهر، أصبح يتحدث بثقة.']  
+        ]  
+      }  
+    ]  
+  },  
+  {  
+    id: 'B1', code: 'B1', title: 'المرحلة الثالثة (المتوسط B1)', color: '#16a34a',  
+    desc: '3 قصص تحول وإبداع في المستوى المتوسط (ديزني، أوبرا، مايكل جوردان)',  
+    grammarSummary: 'المضارع التام، الجمل الوصفية، والتعبير عن التحديات والنجاح.',  
+    phrases: [  
+      { tag: 'إبداع', en: 'Despite these painful failures, he kept going.', ar: 'رغم هذه الإخفاقات المؤلمة، واصل طريقه.' },  
+      { tag: 'تعاطف', en: 'Her empathy became her greatest strength.', ar: 'أصبح تعاطفها أعظم نقاط قوتها.' },  
+      { tag: 'تحول', en: 'Setbacks can sharpen your vision.', ar: 'يمكن للإخفاقات أن تصقل رؤيتك.' },  
+      { tag: 'تدريب', en: 'Consistency beats intensity over time.', ar: 'الاستمرارية تتفوق على الاندفاع مع الوقت.' },  
+      { tag: 'فرصة', en: 'A closed door often leads to a better room.', ar: 'الباب المغلق يقود غالباً إلى غرفة أفضل.' }  
+    ],  
+    stories: [  
+      {  
+        badge: 'سيرة ملهمة • B1',  
+        title: 'والت ديزني (Walt Disney)',  
+        grammar: 'التضاد بـ despite و yet + الماضي البسيط',  
+        lines: [  
+          ['Walt Disney faced early setbacks in his career.', 'واجه والت ديزني إخفاقات مبكرة في مسيرته.'],  
+          ['An editor once fired him for lacking imagination.', 'فصله رئيس تحرير ذات مرة بدعوى افتقاره للخيال.'],  
+          ['His first studio went bankrupt.', 'أفلس استوديوه الأول.'],  
+          ['He moved to Hollywood and created Mickey Mouse.', 'انتقل إلى هوليوود وابتكر ميكي ماوس.'],  
+          ['He built a global entertainment empire.', 'وبنى إمبراطورية ترفيهية عالمية.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • B1',  
+        title: 'أوبرا وينفري (Oprah Winfrey)',  
+        grammar: 'المقارنة + السرد التحفيزي',  
+        lines: [  
+          ['Oprah Winfrey grew up in severe poverty.', 'نشأت أوبرا وينفري في فقر مدقع.'],  
+          ['Reading and speaking opened doors for her.', 'فتحت القراءة والخطابة الأبواب أمامها.'],  
+          ['After leaving news anchoring, she found her voice in talk shows.', 'بعد ترك تقديم الأخبار، وجدت صوتها في البرامج الحوارية.'],  
+          ['Her empathy became her greatest strength.', 'أصبح تعاطفها أعظم نقاط قوتها.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • B1',  
+        title: 'مايكل جوردان (Michael Jordan)',  
+        grammar: 'الماضي التام البسيط + الإرادة',  
+        lines: [  
+          ['Michael Jordan was cut from his varsity team in high school.', 'استُبعد مايكل جوردان من فريق المدرسة الثانوية الأساسي.'],  
+          ['Instead of quitting, he trained before dawn.', 'بدلاً من الاستسلام، تدرب قبل الفجر.'],  
+          ['He analyzed every missed shot to improve.', 'حلل كل رمية ضائعة ليتحسن.'],  
+          ['Hard work turned rejection into championships.', 'حوّل العمل الجاد الرفض إلى بطولات.']  
+        ]  
+      }  
+    ]  
+  },  
+  {  
+    id: 'B2', code: 'B2', title: 'المرحلة الرابعة (فوق المتوسط B2)', color: '#d99b00',  
+    desc: '3 قصص قيادة وصمود (ستيف جوبز، نيلسون مانديلا، روزا باركس)',  
+    grammarSummary: 'المبني للمجهول، الجمل المركبة، والتعبير عن التحولات الكبرى.',  
+    phrases: [  
+      { tag: 'قيادة', en: 'He spearheaded the creation of a new era.', ar: 'قاد ابتكار حقبة جديدة.' },  
+      { tag: 'تسامح', en: 'He preached reconciliation rather than revenge.', ar: 'دعا إلى المصالحة بدلاً من الانتقام.' },  
+      { tag: 'كرامة', en: 'Quiet courage can move an entire nation.', ar: 'الشجاعة الهادئة يمكن أن تحرك أمة بأكملها.' },  
+      { tag: 'ابتكار', en: 'Simplicity requires disciplined thinking.', ar: 'البساطة تتطلب تفكيراً منضبطاً.' },  
+      { tag: 'صمود', en: 'Resilience is forged under pressure.', ar: 'الصمود يُصقل تحت الضغط.' }  
+    ],  
+    stories: [  
+      {  
+        badge: 'سيرة ملهمة • B2',  
+        title: 'ستيف جوبز (Steve Jobs)',  
+        grammar: 'المبني للمجهول + السرد الزمني المتقدم',  
+        lines: [  
+          ['Steve Jobs co-founded Apple in a garage.', 'شارك ستيف جوبز في تأسيس أبل في مرآب.'],  
+          ['He was ousted from the company he helped build.', 'أُبعد من الشركة التي ساعد في بنائها.'],  
+          ['During his exile, he led NeXT and Pixar.', 'خلال ابتعاده، قاد نيكست وبيكسار.'],  
+          ['Upon returning, he spearheaded the iPhone.', 'وعند عودته، قاد ابتكار الآيفون.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • B2',  
+        title: 'نيلسون مانديلا (Nelson Mandela)',  
+        grammar: 'الروابط السببية + التسامح والعدالة',  
+        lines: [  
+          ['Mandela spent twenty-seven years in prison for equality.', 'أمضى مانديلا 27 عاماً في السجن من أجل المساواة.'],  
+          ['Prison did not breed bitterness in his heart.', 'لم يزرع السجن المرارة في قلبه.'],  
+          ['He preached reconciliation rather than revenge.', 'دعا إلى المصالحة بدلاً من الانتقام.'],  
+          ['He became a symbol of forgiveness.', 'وأصبح رمزاً للتسامح.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة ملهمة • B2',  
+        title: 'روزا باركس (Rosa Parks)',  
+        grammar: 'التاريخ والعدالة الاجتماعية',  
+        lines: [  
+          ['Rosa Parks refused to surrender her seat in 1955.', 'رفضت روزا باركس التنازل عن مقعدها عام 1955.'],  
+          ['Her decision sparked a historic bus boycott.', 'أشعل قرارها مقاطعة تاريخية للحافلات.'],  
+          ['Ordinary citizens organized for civil rights.', 'نظّم مواطنون عاديون جهوداً للحقوق المدنية.'],  
+          ['Laws changed because people stood together.', 'وتغيرت القوانين لأن الناس وقفوا معاً.']  
+        ]  
+      }  
+    ]  
+  },  
+  {  
+    id: 'C1', code: 'C1', title: 'المرحلة الخامسة (المتقدم C1)', color: '#7c3aed',  
+    desc: 'خطاب شاكيرا + أبراهام لينكولن + ماري كوري',  
+    grammarSummary: 'التراكيب الأكاديمية المتقدمة، القلب النحوي، والخطابة المؤثرة.',  
+    phrases: [  
+      { tag: 'خطابة', en: 'Education is the key to eradicating poverty.', ar: 'التعليم هو مفتاح القضاء على الفقر.' },  
+      { tag: 'صمود', en: 'Unwavering resolve turns setbacks into stepping stones.', ar: 'العزيمة الراسخة تحوّل الانتكاسات إلى درجات صعود.' },  
+      { tag: 'علم', en: 'Scientific inquiry demands patience and rigor.', ar: 'البحث العلمي يتطلب صبراً وصرامة.' },  
+      { tag: 'بلاغة', en: 'Clarity of purpose anchors public persuasion.', ar: 'وضوح الغاية يرسّخ الإقناع العام.' },  
+      { tag: 'إرث', en: 'Enduring legacies outlive institutional barriers.', ar: 'الإرث الراسخ يبقى أطول من الحواجز المؤسسية.' }  
+    ],  
+    stories: [  
+      {  
+        badge: 'Shadowing Practice • خطاب',  
+        title: 'خطاب شاكيرا: التعليم يغيّر العالم',  
+        grammar: 'الخطابة الرسمية + عبارات التقدير والهدف',  
+        lines: [  
+          ['Good morning, your highness, excellencies, friends and colleagues.', 'صباح الخير أصحاب السمو والسعادة، الأصدقاء والزملاء.'],  
+          ['It’s an honor to join forces with Educate A Child.', 'إنه لشرف لي أن أتكاتف مع منظمة علّم طفلاً.'],  
+          ['We are working towards eradicating poverty through education.', 'نعمل على القضاء على الفقر عبر التعليم.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة متقدمة • C1',  
+        title: 'أبراهام لينكولن (Abraham Lincoln)',  
+        grammar: 'التراكيب الاسمية + الصمود القيادي',  
+        lines: [  
+          ['Abraham Lincoln’s path to the presidency was paved with adversity.', 'كان طريق لينكولن نحو الرئاسة محفوفاً بالشدائد.'],  
+          ['He viewed every defeat as a stepping stone.', 'نظر إلى كل هزيمة كحجر أساس للمضي قدماً.'],  
+          ['His unwavering resolve guided the nation through crisis.', 'قادت عزيمته الراسخة الأمة خلال الأزمة.']  
+        ]  
+      },  
+      {  
+        badge: 'سيرة متقدمة • C1',  
+        title: 'ماري كوري (Marie Curie)',  
+        grammar: 'الوصف العلمي + الإنجاز التاريخي',  
+        lines: [  
+          ['Marie Curie’s triumphs were forged amid systemic prejudice.', 'صيغت انتصارات ماري كوري وسط تحيز ممنهج.'],  
+          ['She isolated radium through relentless labor.', 'استخلصت الراديوم بعمل دؤوب.'],  
+          ['She won two Nobel Prizes in distinct fields.', 'فازت بجائزتي نوبل في مجالين مختلفين.']  
+        ]  
+      }  
+    ]  
+  },  
+  {  
+    id: 'C2', code: 'C2', title: 'المرحلة السادسة (الإتقان C2)', color: '#C60C30',  
+    desc: '3 نصوص أدبية وبلاغية في السخرية، الإيجاز، والظلال اللغوية',  
+    grammarSummary: 'التلاعب الأسلوبي، المجاز والكنية، الإيجاز البلاغي، والتمييز الدقيق بين السجلات اللغوية.',  
+    phrases: [  
+      { tag: 'بلاغة', en: 'That remark cuts to the heart of the matter.', ar: 'هذه الملاحظة تصيب جوهر الموضوع.' },  
+      { tag: 'إيجاز', en: 'Brevity is the sharpest edge of persuasion.', ar: 'الإيجاز أحدّ نصل في الإقناع.' },  
+      { tag: 'تأمل', en: 'Silence often edits what haste would overstate.', ar: 'الصمت غالباً يحرر ما تبالغ فيه العجلة.' },  
+      { tag: 'نبرة', en: 'Irony invites the listener to read between lines.', ar: 'السخرية تدعو السامع للقراءة بين السطور.' },  
+      { tag: 'حكمة', en: 'Wisdom rarely announces itself at full volume.', ar: 'نادراً ما تعلن الحكمة عن نفسها بأعلى صوت.' }  
+    ],  
+    stories: [  
+      {  
+        badge: 'أدب وبلاغة • C2',  
+        title: 'حوار في منتصف الليل',  
+        grammar: 'السرد الأدبي + التوازن الأسلوبي',  
+        lines: [  
+          ['Rain tapped an irregular meter against the glass.', 'قرع المطر إيقاعاً غير منتظم على الزجاج.'],  
+          ['Youth prizes certainty; age prizes better questions.', 'تُعلي الفتوة اليقين؛ ويُعلي النضج الأسئلة الأفضل.'],  
+          ['Shared pauses held more meaning than rebuttal.', 'حملت الوقفات المشتركة معنى أكبر من الرد.']  
+        ]  
+      },  
+      {  
+        badge: 'نقد أسلوبي • C2',  
+        title: 'تشريح الإقناع الهادئ',  
+        grammar: 'الظلال الدلالية + الحجاج',  
+        lines: [  
+          ['True rhetoric persuades without cornering the intellect.', 'البلاغة الحقيقية تقنع دون محاصرة العقل.'],  
+          ['Precision turns a modest claim into an unassailable one.', 'الدقة تحوّل الادعاء المتواضع إلى حجة متماسكة.'],  
+          ['Restraint signals mastery far more reliably than ornament.', 'ضبط النفس يدل على التمكن أكثر من الزخرف.']  
+        ]  
+      },  
+      {  
+        badge: 'تأملات • C2',  
+        title: 'ذاكرة اللغة',  
+        grammar: 'الاستعارة الممتدة + الإيقاع',  
+        lines: [  
+          ['Every idiom preserves a forgotten weather of thought.', 'كل تعبير اصطلاحي يحفظ مناخاً منسياً للفكر.'],  
+          ['Translation is not transfer; it is faithful negotiation.', 'الترجمة ليست نقلاً؛ إنها تفاوض أمين.'],  
+          ['What endures is rarely the loudest sentence.', 'ما يدوم نادراً ما يكون الجملة الأعلى صوتاً.']  
+        ]  
+      }  
+    ]  
+  }  
+];  
+  
+let state = JSON.parse(localStorage.getItem('labarkoh_v6_state') || '{"xp":0,"completed":[],"streak":1}');  
+let currentFilter = 'all', phonicsOpen = false, currentStage = null, fcIdx = 0, fcFlipped = false, quizIdx = 0, quizScore = 0;  
+let storyPlayTimer = null, isReadingStory = false, activeStoryKey = null;  
+let cachedVoices = [], audioCtx = null;  
+  
+function setAudioStatus(msg, isError = false) {  
+  const el = document.getElementById('audio-status');  
+  if (!el) return;  
+  el.textContent = msg;  
+  el.style.display = msg ? 'block' : 'none';  
+  el.style.color = isError ? '#b91c1c' : '#0369a1';  
+  el.style.background = isError ? '#fef2f2' : '#f0f9ff';  
+  el.style.borderColor = isError ? '#fecaca' : '#bae6fd';  
+}  
+  
+function loadVoices() {  
+  if (!('speechSynthesis' in window)) return;  
+  cachedVoices = window.speechSynthesis.getVoices() || [];  
+}  
+  
+function pickEnglishVoice() {  
+  if (!cachedVoices.length && 'speechSynthesis' in window) {  
+    cachedVoices = window.speechSynthesis.getVoices() || [];  
+  }  
+  return (  
+    cachedVoices.find(v => /^en-US/i.test(v.lang)) ||  
+    cachedVoices.find(v => /^en-GB/i.test(v.lang)) ||  
+    cachedVoices.find(v => /^en/i.test(v.lang)) ||  
+    null  
+  );  
+}  
+  
+function playFallbackBeep() {  
+  try {  
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;  
+    if (!AudioContextClass) return;  
+    if (!audioCtx) audioCtx = new AudioContextClass();  
+    if (audioCtx.state === 'suspended') audioCtx.resume();  
+    const osc = audioCtx.createOscillator();  
+    const gain = audioCtx.createGain();  
+    osc.type = 'sine';  
+    osc.frequency.value = 520;  
+    gain.gain.value = 0.04;  
+    osc.connect(gain);  
+    gain.connect(audioCtx.destination);  
+    osc.start();  
+    osc.stop(audioCtx.currentTime + 0.12);  
+  } catch (_) {}  
+}  
+  
+function mountEmblem() {  
+  const tpl = document.getElementById('emblem-svg');  
+  const box = document.getElementById('header-emblem');  
+  if (tpl && box) {  
+    const s = tpl.cloneNode(true);  
+    s.removeAttribute('id'); s.style.display = 'block';  
+    box.innerHTML = ''; box.appendChild(s);  
+  }  
+}  
+  
+function speak(text, rate = 0.82, onEnd = null) {  
+  if (!('speechSynthesis' in window)) {  
+    setAudioStatus('محرك النطق الصوتي غير مدعوم في هذا المتصفح.', true);  
+    playFallbackBeep();  
+    if (onEnd) setTimeout(onEnd, 900);  
+    return;  
+  }  
+  
+  try {  
+    window.speechSynthesis.cancel();  
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();  
+  
+    const u = new SpeechSynthesisUtterance(text);  
+    const voice = pickEnglishVoice();  
+    if (voice) u.voice = voice;  
+    u.lang = voice ? voice.lang : 'en-US';  
+    u.rate = rate;  
+    u.pitch = 1;  
+    u.volume = 1;  
+  
+    let finished = false;  
+    const estimatedMs = Math.max(1400, Math.min(9000, text.length * 75));  
+    const safetyTimer = setTimeout(() => {  
+      if (finished) return;  
+      finished = true;  
+      if (onEnd) onEnd();  
+    }, estimatedMs);  
+  
+    const done = () => {  
+      if (finished) return;  
+      finished = true;  
+      clearTimeout(safetyTimer);  
+      if (onEnd) onEnd();  
+    };  
+  
+    u.onend = done;  
+    u.onerror = (e) => {  
+      clearTimeout(safetyTimer);  
+      if (e && e.error === 'interrupted') {  
+        finished = true;  
+        return;  
+      }  
+      setAudioStatus('تعذّر تشغيل الصوت تلقائياً — تأكد من تفعيل الصوت في الجهاز أو تثبيت صوت إنجليزي.', true);  
+      playFallbackBeep();  
+      done();  
+    };  
+  
+    setAudioStatus('');  
+    window.speechSynthesis.speak(u);  
+    setTimeout(() => {  
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();  
+    }, 60);  
+  } catch (_) {  
+    setAudioStatus('حدث خطأ أثناء محاولة تشغيل الصوت.', true);  
+    playFallbackBeep();  
+    if (onEnd) setTimeout(onEnd, 900);  
+  }  
+}  
+  
+function speakWord(word) { speak(word, 0.78); }  
+  
+function stopStoryReading() {  
+  isReadingStory = false;  
+  activeStoryKey = null;  
+  clearTimeout(storyPlayTimer);  
+  if ('speechSynthesis' in window) {  
+    try { window.speechSynthesis.cancel(); } catch (_) {}  
+  }  
+  document.querySelectorAll('.shadow-row.active-line').forEach(r => r.classList.remove('active-line'));  
+  document.querySelectorAll('[data-play-story]').forEach(btn => {  
+    btn.textContent = '▶️ قراءة القصة كاملة';  
+    btn.classList.remove('btn-danger');  
+    btn.classList.add('btn-primary');  
+  });  
+}  
+  
+function toggleReadFullStory(storyIdx, btn) {  
+  const key = `${currentStage.id}-${storyIdx}`;  
+  if (isReadingStory && activeStoryKey === key) {  
+    stopStoryReading();  
+    return;  
+  }  
+  stopStoryReading();  
+  isReadingStory = true;  
+  activeStoryKey = key;  
+  btn.textContent = '⏹ إيقاف القراءة';  
+  btn.classList.remove('btn-primary');  
+  btn.classList.add('btn-danger');  
+  
+  const lines = currentStage.stories[storyIdx].lines;  
+  let i = 0;  
+  
+  const readNext = () => {  
+    if (!isReadingStory || activeStoryKey !== key || i >= lines.length) {  
+      stopStoryReading();  
+      return;  
+    }  
+    document.querySelectorAll('.shadow-row.active-line').forEach(r => r.classList.remove('active-line'));  
+    const row = document.getElementById(`shadow-row-${storyIdx}-${i}`);  
+    if (row) {  
+      row.classList.add('active-line');  
+      row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });  
+    }  
+    const text = lines[i][0];  
+    i++;  
+    speak(text, 0.82, () => {  
+      if (!isReadingStory || activeStoryKey !== key) return;  
+      storyPlayTimer = setTimeout(readNext, 280);  
+    });  
+  };  
+  readNext();  
+}  
+  
+function renderRuleItems(targetId, rows) {  
+  const el = document.getElementById(targetId);  
+  if (!el) return;  
+  el.innerHTML = rows.map(([pattern, sound, words]) => `  
+    <li class="rule-item">  
+      <div class="rule-top">  
+        <span class="rule-pattern">${pattern}</span>  
+        <span class="rule-sound">${sound}</span>  
+      </div>  
+      <div class="words-row">  
+        ${words.map(w => `<button class="word-chip" onclick='event.stopPropagation();speakWord(${JSON.stringify(w)})'>🔊 ${w}</button>`).join('')}  
+      </div>  
+    </li>  
+  `).join('');  
+}  
+function saveState() { localStorage.setItem('labarkoh_v6_state', JSON.stringify(state)); updateStats(); }  
+function updateStats() {  
+  document.getElementById('stat-done').textContent = state.completed.length;  
+  document.getElementById('stat-xp').textContent = state.xp;  
+  document.getElementById('stat-streak').textContent = state.streak;  
+  const pct = Math.round((state.completed.length / STAGES.length) * 100);  
+  document.getElementById('progress-pct').textContent = pct + '%';  
+  document.getElementById('progress-fill').style.width = pct + '%';  
+}  
+function renderLetters() {  
+  document.getElementById('letters-grid').innerHTML = ALPHABET.map(([pair, word]) =>  
+    `<div class="letter-tile" onclick="speakWord('${word}')"><div class="big">${pair}</div><div class="ex">${word}</div></div>`  
+  ).join('');  
+  renderRuleItems('compound-list', COMPOUND_RULES);  
+  renderRuleItems('vowel-digraphs-list', VOWEL_DIGRAPHS);  
+  renderRuleItems('r-controlled-list', R_CONTROLLED_RULES);  
+  renderRuleItems('special-clusters-list', SPECIAL_CLUSTERS);  
+  renderRuleItems('silent-letters-list', SILENT_LETTERS);  
+}  
+function syncFilterButtons() {  
+  document.querySelectorAll('.filter-btn').forEach(b => {  
+    const f = b.dataset.filter;  
+    const active = f === 'phonics' ? phonicsOpen : (currentFilter === f && !phonicsOpen);  
+    b.classList.toggle('active', active);  
+  });  
+}  
+function setFilter(f, btn) {  
+  if (f === 'phonics') {  
+    phonicsOpen = !phonicsOpen;  
+    if (phonicsOpen) currentFilter = 'all';  
+  } else {  
+    currentFilter = f;  
+    phonicsOpen = false;  
+  }  
+  syncFilterButtons();  
+  renderHome();  
+  if (phonicsOpen) {  
+    document.getElementById('phonics-section').scrollIntoView({ behavior: 'smooth', block: 'start' });  
+  }  
+}  
+function closePhonics() {  
+  phonicsOpen = false;  
+  syncFilterButtons();  
+  renderHome();  
+}  
+function renderHome() {  
+  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();  
+  const phonicsEl = document.getElementById('phonics-section');  
+  const container = document.getElementById('stages-container');  
+  
+  phonicsEl.classList.toggle('view-hidden', !phonicsOpen);  
+  
+  if (phonicsOpen && !q) {  
+    container.innerHTML = '';  
+    return;  
+  }  
+  
+  const list = STAGES.filter(s => {  
+    if (currentFilter !== 'all' && s.id !== currentFilter) return false;  
+    if (!q) return true;  
+    return s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.code.toLowerCase().includes(q);  
+  });  
+  container.innerHTML = list.map(s => {  
+    const done = state.completed.includes(s.id);  
+    return `<div class="stage-card ${done ? 'completed' : ''}" onclick="openStage('${s.id}')">  
+      <div class="stage-top">  
+        <span class="stage-badge" style="background:${s.color}">${s.code}</span>  
+        <span>${done ? '✅ مكتملة' : 'مركز لاباركوه للغات'}</span>  
+      </div>  
+      <h3>${s.title}</h3>  
+      <p>${s.desc}</p>  
+      <div class="stage-meta">  
+        <span>${s.phrases.length} عبارات</span>  
+        <span>${s.stories.length} قصص</span>  
+      </div>  
+    </div>`;  
+  }).join('');  
+}  
+function showHome() {  
+  stopStoryReading();  
+  phonicsOpen = false;  
+  currentFilter = 'all';  
+  syncFilterButtons();  
+  document.getElementById('stage-view').classList.add('view-hidden');  
+  document.getElementById('home-view').classList.remove('view-hidden');  
+  renderHome();  
+}  
+function openStage(id) {  
+  stopStoryReading();  
+  currentStage = STAGES.find(s => s.id === id);  
+  fcIdx = 0; fcFlipped = false; quizIdx = 0; quizScore = 0;  
+  document.getElementById('home-view').classList.add('view-hidden');  
+  document.getElementById('stage-view').classList.remove('view-hidden');  
+  document.getElementById('stage-header').innerHTML = `<h2 style="font-size:24px;font-weight:900;color:var(--chad-blue);">${currentStage.title}</h2><p style="color:var(--muted);">${currentStage.desc}</p>`;  
+  switchTab('overview');  
+}  
+function switchTab(tab) {  
+  stopStoryReading();  
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));  
+  document.getElementById('tab-' + tab).classList.add('active');  
+  if (tab === 'overview') renderOverview();  
+  if (tab === 'stories') renderStories();  
+  if (tab === 'flash') renderFlash();  
+  if (tab === 'quiz') { quizIdx = 0; quizScore = 0; renderQuiz(); }  
+}  
+function renderOverview() {  
+  document.getElementById('stage-content').innerHTML = `  
+    <div class="section-card">  
+      <div class="section-title">📌 قواعد المرحلة</div>  
+      <p style="line-height:1.85;">${currentStage.grammarSummary}</p>  
+    </div>  
+    ${currentStage.phrases.map(p => `  
+      <div class="phrase-card">  
+        <div><span class="phrase-tag">${p.tag}</span><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div>  
+        <button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 0.82)'>🔊</button>  
+      </div>`).join('')}  
+  `;  
+}  
+function renderStories() {  
+  document.getElementById('stage-content').innerHTML = currentStage.stories.map((st, sIdx) => `  
+    <div class="story-card">  
+      <div class="story-top-bar">  
+        <div>  
+          <span class="story-badge">${st.badge || 'Shadowing Practice'}</span>  
+          <h4>${st.title}</h4>  
+          <div class="story-grammar">القواعد والعبارات: ${st.grammar}</div>  
+        </div>  
+        <div class="story-controls">  
+          <button class="btn btn-primary" data-play-story="${sIdx}" onclick="toggleReadFullStory(${sIdx}, this)">▶️ قراءة القصة كاملة</button>  
+        </div>  
+      </div>  
+      <div class="shadow-rows">  
+        ${st.lines.map(([en, ar], i) => `  
+          <div class="shadow-row" id="shadow-row-${sIdx}-${i}">  
+            <div class="shadow-en">${i + 1}. ${en}</div>  
+            <button class="line-audio-btn" title="نطق السطر" onclick='speak(${JSON.stringify(en)}, 0.82)'>🔊</button>  
+            <div class="shadow-ar">${ar}</div>  
+          </div>  
+        `).join('')}  
+      </div>  
+    </div>`).join('');  
+}  
+function renderFlash() {  
+  const p = currentStage.phrases[fcIdx];  
+  document.getElementById('stage-content').innerHTML = `  
+    <div class="flashcard-wrap">  
+      <div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();">  
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${fcFlipped?'الترجمة العربية':'اضغط لقلب البطاقة'}</div>  
+        <div style="font-size:22px;font-weight:800;margin-bottom:14px;" class="${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div>  
+        <button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},0.82)'>🔊 استماع</button>  
+      </div>  
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:14px;">  
+        <button class="btn btn-back" onclick="fcIdx=(fcIdx-1+currentStage.phrases.length)%currentStage.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button>  
+        <button class="btn btn-primary" onclick="fcIdx=(fcIdx+1)%currentStage.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button>  
+      </div>  
+    </div>`;  
+}  
+function renderQuiz() {  
+  const list = currentStage.phrases.slice(0, 5);  
+  const box = document.getElementById('stage-content');  
+  if (quizIdx >= list.length) {  
+    if (!state.completed.includes(currentStage.id)) { state.completed.push(currentStage.id); state.xp += 50; saveState(); }  
+    box.innerHTML = `<div class="quiz-box" style="text-align:center;"><h2>🎉 أحسنت!</h2><p style="margin:12px 0;">نتيجتك: ${quizScore} من ${list.length}</p><button class="btn btn-primary" onclick="showHome()">العودة للمراحل</button></div>`;  
+    return;  
+  }  
+  const target = list[quizIdx];  
+  const opts = [target, ...currentStage.phrases.filter(x => x.ar !== target.ar)].slice(0, 4).sort(() => Math.random() - 0.5);  
+  box.innerHTML = `<div class="quiz-box"><div style="font-size:19px;font-weight:800;margin-bottom:16px;text-align:center;">ما معنى: <span class="en">${target.en}</span></div>${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this,${o.ar===target.ar})">${o.ar}</button>`).join('')}<div id="quiz-fb" style="text-align:center;font-weight:800;"></div></div>`;  
+}  
+function checkQuiz(btn, ok) {  
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);  
+  btn.classList.add(ok ? 'correct' : 'wrong');  
+  if (ok) quizScore++;  
+  document.getElementById('quiz-fb').textContent = ok ? '✅ إجابة صحيحة!' : '❌ حاول مرة أخرى';  
+  setTimeout(() => { quizIdx++; renderQuiz(); }, 850);  
+}  
+if ('speechSynthesis' in window) {  
+  loadVoices();  
+  window.speechSynthesis.onvoiceschanged = loadVoices;  
+}  
+mountEmblem();  
+renderLetters();  
+updateStats();  
+syncFilterButtons();  
+renderHome();  
+</script>  
 <style>
 :root{--bg:#f4f7fc;--muted:#526078}
 body{background:var(--bg)}
@@ -134,3 +1216,5 @@ document.querySelectorAll('.filter-btn,.tab-btn,.btn').forEach(el => { if (!el.g
 window.addEventListener('pagehide', () => { try { localStorage.setItem('labarkoh_v6_state', JSON.stringify(state)); } catch (_) {} });
 })();
 </script>
+</body>  
+</html>
