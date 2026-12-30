@@ -1,0 +1,136 @@
+
+
+<style>
+:root{--bg:#f4f7fc;--muted:#526078}
+body{background:var(--bg)}
+body::before{content:"";display:block;height:5px;background:linear-gradient(to left,#002664 33%,#FECB00 33% 66%,#C60C30 66%)}
+button:focus-visible,input:focus-visible,.stage-card:focus-visible,.letter-tile:focus-visible{outline:3px solid #d99b00;outline-offset:3px}
+button:active{transform:scale(.97)}
+.hero{background:#002664;padding:34px 30px;border-radius:28px 28px 8px 8px;border-bottom-width:7px}
+.hero h2{font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.35;margin-bottom:8px}
+.hero p{max-width:52ch;line-height:1.9;opacity:.92}
+#continue-btn{margin-top:16px;background:#FECB00;color:#002664;font-size:16px;padding:12px 24px}
+.toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.filter-btn{flex:none;min-height:42px}
+.stage-card{position:relative;box-shadow:none;border-radius:14px 28px 28px 14px;border-inline-start:10px solid var(--c);padding:22px;transition:border-color .2s,background .2s}
+.stage-card:hover{background:color-mix(in srgb,var(--c) 6%,#fff)}
+.stage-card.completed{border-color:#16a34a;border-inline-start-color:var(--c)}
+.stage-code{font:800 46px/1 Poppins,sans-serif;color:var(--c);direction:ltr}
+.stage-card h3{font-size:18px;line-height:1.6}
+.stage-card p{color:var(--muted);font-size:14px;line-height:1.8}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);font-weight:700}
+.phrase-card,.story-card{box-shadow:none}
+.phrase-en{font-size:18px}
+.audio-btn,.line-audio-btn{width:44px;height:44px;flex:none}
+@media(max-width:600px){
+ .container{padding:14px 12px}
+ .header-inner{flex-direction:column-reverse;gap:6px}
+ header{position:static}
+ .rules-grid,.stages-grid{grid-template-columns:1fr}
+ .search-input{min-width:170px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.stage-card:focus-visible,.letter-tile:focus-visible,.quiz-opt:focus-visible{outline:3px solid #d99b00;outline-offset:3px}
+.stage-card:active,.filter-btn:active,.tab-btn:active,.btn:active{transform:translateY(1px)}
+.stage-card .stage-meta{color:#334155}
+.quiz-opt:disabled{cursor:default;opacity:1}
+#continue-btn{box-shadow:0 7px 18px rgba(254,203,0,.2)}
+@media(max-width:420px){.hero{padding:22px 18px}.progress-wrap{min-width:0;width:100%}.phrase-card{align-items:flex-start;padding:12px}.phrase-en{font-size:15px;overflow-wrap:anywhere}.shadow-row{padding:10px}.story-controls .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+// Defensive state recovery: keep the learner's progress even if stored data is incomplete.
+try { state = Object.assign({xp:0, completed:[], streak:1}, state || {}); if (!Array.isArray(state.completed)) state.completed=[]; } catch (_) { state={xp:0,completed:[],streak:1}; }
+const mix = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+// ترتيب أقسام القواعد: «رابعاً» قبل «خامساً»
+const grid = document.querySelector('.rules-grid');
+if (grid && grid.children.length > 5) grid.insertBefore(grid.children[5], grid.children[3]);
+
+// زر متابعة التعلم
+const btn = document.createElement('button');
+btn.id='continue-btn'; btn.className='btn';
+const heroText = document.querySelector('.hero > div');
+if (heroText) heroText.appendChild(btn);
+
+// البحث يشمل العبارات والقصص فعلاً
+window.renderHome = function(){
+  const q = ($('search-input')?.value || '').trim().toLowerCase();
+  $('phonics-section').classList.toggle('view-hidden', !phonicsOpen);
+  const next = STAGES.find(s => !state.completed.includes(s.id));
+  btn.textContent = next ? `${state.completed.length ? 'تابع' : 'ابدأ'} المستوى ${next.code}` : 'راجع من البداية';
+  btn.onclick = () => openStage((next||STAGES[0]).id);
+  const box = $('stages-container');
+  if (phonicsOpen && !q) { box.innerHTML=''; return; }
+  const list = STAGES.filter(s => (currentFilter==='all'||s.id===currentFilter) &&
+    (!q || JSON.stringify([s.title,s.desc,s.code,s.phrases,s.stories]).toLowerCase().includes(q)));
+  box.innerHTML = list.map(s => {
+    const done = state.completed.includes(s.id);
+    return `<div class="stage-card ${done?'completed':''}" style="--c:${s.color}" role="button" tabindex="0" onclick="openStage('${s.id}')">
+      <div class="stage-top"><span class="stage-code">${s.code}</span><span>${done?'✅ مكتملة':''}</span></div>
+      <h3>${s.title}</h3><p>${s.desc}</p>
+      <div class="stage-meta"><span>${s.phrases.length} عبارات</span><span>${s.stories.length} قصص</span></div></div>`;
+  }).join('') || '<div class="empty">لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».</div>';
+};
+
+// اختبار بكل العبارات، بترتيب عشوائي، والنجاح من 60%
+let list = [];
+window.renderQuiz = function(){
+  const box = $('stage-content');
+  if (quizIdx===0) list = mix(currentStage.phrases);
+  if (quizIdx >= list.length) {
+    const pass = quizScore/list.length >= .6;
+    if (pass && !state.completed.includes(currentStage.id)) { state.completed.push(currentStage.id); state.xp+=50; saveState(); }
+    box.innerHTML = `<div class="quiz-box" style="text-align:center"><h2>${pass?'🎉 أحسنت!':'اقتربت، راجع العبارات'}</h2><p style="margin:12px 0">نتيجتك: ${quizScore} من ${list.length}</p>
+      <button class="btn btn-primary" onclick="${pass?'showHome()':"switchTab('quiz')"}">${pass?'العودة للمراحل':'أعد الاختبار'}</button></div>`;
+    return;
+  }
+  const t = list[quizIdx];
+  const opts = mix([t, ...mix(currentStage.phrases.filter(p=>p.ar!==t.ar)).slice(0,3)]);
+  box.innerHTML = `<div class="quiz-box"><p style="color:var(--muted)">سؤال ${quizIdx+1} من ${list.length}</p>
+    <div style="font-size:19px;font-weight:800;margin:8px 0 16px">ما معنى: <div class="en">${t.en}</div></div>
+    ${opts.map(o=>`<button class="quiz-opt" data-ok="${o.ar===t.ar}" onclick="checkQuiz(this,${o.ar===t.ar})">${o.ar}</button>`).join('')}
+    <div id="quiz-fb" role="status" style="text-align:center;font-weight:800"></div></div>`;
+};
+window.checkQuiz = function(b, ok){
+  document.querySelectorAll('.quiz-opt').forEach(x => { x.disabled=true; if(x.dataset.ok==='true') x.classList.add('correct'); });
+  if (ok) quizScore++; else b.classList.add('wrong');
+  $('quiz-fb').textContent = ok ? '✅ إجابة صحيحة!' : 'الإجابة الصحيحة باللون الأخضر';
+  setTimeout(() => { if(b.isConnected){ quizIdx++; renderQuiz(); } }, ok?800:1800);
+};
+
+// صوت لا ينقطع ولا يُظهر خطأ عند الانتقال
+let token = 0;
+window.speak = function(text, rate=.82, onEnd=null){
+  if (!('speechSynthesis' in window)) { setAudioStatus('النطق الصوتي غير مدعوم في هذا المتصفح.', true); if(onEnd) setTimeout(onEnd,900); return; }
+  const id = ++token;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text), v = pickEnglishVoice();
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : 'en-US'; u.rate = rate;
+  let timer;
+  const done = () => { clearTimeout(timer); if(id===token){ token++; if(onEnd) onEnd(); } };
+  timer = setTimeout(done, 3000 + text.length*130);
+  u.onend = done;
+  u.onerror = e => { if(!['interrupted','canceled'].includes(e.error)) setAudioStatus('تعذّر تشغيل الصوت. تأكد من وجود صوت إنجليزي في جهازك.', true); done(); };
+  setAudioStatus('');
+  speechSynthesis.speak(u);
+};
+document.addEventListener('click', e => { if(e.target.closest('.line-audio-btn')) stopStoryReading(); }, true);
+document.addEventListener('keydown', e => { if((e.key==='Enter'||e.key===' ') && e.target.matches('.stage-card,.letter-tile')){ e.preventDefault(); e.target.click(); } });
+document.querySelectorAll('.letter-tile').forEach(t => { t.tabIndex=0; t.setAttribute('role','button'); });
+
+// سلسلة الأيام المتتالية تعمل الآن
+const day = d => d.toLocaleDateString('en-CA'), now = new Date(), y = new Date(now);
+y.setDate(y.getDate()-1);
+if (state.lastDay !== day(now)) { state.streak = state.lastDay===day(y) ? state.streak+1 : 1; state.lastDay = day(now); saveState(); }
+
+renderHome();
+// Keep the app resilient on small screens and restore focus-friendly semantics.
+document.querySelectorAll('.filter-btn,.tab-btn,.btn').forEach(el => { if (!el.getAttribute('aria-label') && el.textContent.trim()) el.setAttribute('aria-label', el.textContent.trim()); });
+// Avoid accidental double taps while a quiz answer is being evaluated.
+window.addEventListener('pagehide', () => { try { localStorage.setItem('labarkoh_v6_state', JSON.stringify(state)); } catch (_) {} });
+})();
+</script>
